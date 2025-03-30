@@ -1,5 +1,3 @@
-# List of custom global functions and constants in LTM's Murder Mystery
-
 ## Functions
 
 ## `INIT.LUA`

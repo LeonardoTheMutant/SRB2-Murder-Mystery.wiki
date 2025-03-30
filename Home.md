@@ -1,1 +1,1 @@
-# Welcome to the LTM's Murder Mystery wiki!
+Welcome to the LTM's Murder Mystery wiki!

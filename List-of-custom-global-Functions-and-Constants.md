@@ -25,9 +25,9 @@ Functions that are used in more than one script
 | <code>**valid**(* arg)</code> | *boolean* | Simply checks if both <code>arg</code> and <code>arg.valid</code> are true. |
 | <code>**SOC_IsTrue**(* arg)</code> | *boolean* | Returns `true` if the <code>arg</code> says so (<code>"true"</code> as string will return `true`). Useful only for boolean-based SOC arguments. |
 
-### `GAME.LUA`
+### Main game logic
 
-These are the functions that are used in [`GAME.LUA`](../LUA/MAIN//GAME.LUA) (the main game logic script):
+These are the functions that are used in the main game logic script:
 
 | Name | Return value | Description |
 | --- | --- | --- |
@@ -51,7 +51,7 @@ These are the functions that are used in [`GAME.LUA`](../LUA/MAIN//GAME.LUA) (th
 | <code>**MM_PunishPlayer**(*player_t* player, *string* message, [*boolean* ban?])</code> | *nil* | Kick player from the game or ban if <code>ban?</code> is set. <code>message</code> is the kick/ban message.<br>*Note:* If the player who is going to be punished is the host, SRB2 automatically closes for this player, causing the server to shut down. |
 | <code>**MM_GetWepCfgFlags**(*int* role)</code> | *int* | Returns the Weapon Configuration Flags for the given role. This function usually returns the lower 2 bits of the 4-bit configuration value, however, when the Showdown Duel is active the higher 2 bits are returned. This function always returns `0` for <code>ROLE_CIVILIAN</code> because this role has different weapon configuration values. |
 
-### `HUD.LUA`
+### HUD Library
 
 Functions for HUD rendering code
 
@@ -73,7 +73,7 @@ Functions for HUD rendering code
 | <code>**V_GetTextPatchOffsetY**(*string* language, *string* patchname)</code> | *int* | Get the Patch's <code>y</code> offset coordinate from <code>MM.text[language][patchname.."_INFO"]</code> field (if exists). |
 | <code>**V_ScrollTextPatch_Vertical**(*string[]* patch, *int* offset, *boolean* side)</code> | *string[]* | Scroll the Text Patch vertically by <code>offset</code> pixels. By default, the patch is scrolled from right to left but if </code>side</code> is set to `true` the scroll happends from left to right istead. |
 
-### `MINIGAME.LUA`
+### Minigames
 
 Functions of global visibility for Pong 2-player Minigame
 
@@ -84,7 +84,7 @@ Functions of global visibility for Pong 2-player Minigame
 
 # Constants
 
-Here is the full list of MM constants:
+Here is the list of MM constants:
 
 ### Roles
 
@@ -96,7 +96,9 @@ Here is the full list of MM constants:
 | `ROLE_CIVILIAN` | 3     | Civilian |
 | `ROLE_HERO`     | 4     | Hero     |
 
-### Game messages (for <code>MM_ChatprintGlobal()</code>)
+### Game messages
+
+Possible messages for <code>MM_ChatprintGlobal()</code>
 
 | `message_id` | Possible value(s) for `var` | Description |
 | --- | --- | --- |
@@ -112,7 +114,7 @@ Here is the full list of MM constants:
 
 ### Win reasons
 
-Win reasons for `MM_EndRound("WIN")` and `MM_ChatprintGlobal("WIN")` functions
+Win reasons for <code>MM_EndRound("WIN")</code> and <code>MM_ChatprintGlobal("WIN")</code> functions
 
 | Constant            | Value | Description                                 |
 | ------------------- | ----- | ------------------------------------------- |
@@ -135,7 +137,7 @@ Time Zone constants tell in what timezone the player (or an object) is existing 
 
 ### Time Warp Sign
 
-These contants describe in which direction in the timeline player will warp
+These constants describe in which direction in the timeline player will warp
 
 | Constant      | Value | Description       |
 | ------------- | ----- | ----------------- |

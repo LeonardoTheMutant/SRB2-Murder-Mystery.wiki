@@ -1,23 +1,5 @@
 # List of custom global functions and constants in LTM's Murder Mystery
 
-## Table of Contents
-
-- [Functions](#functions)
-  - `INIT.LUA`
-    - Customisation API
-  - `FUNCTIONS.LUA`
-    - Globaly used functions
-    - `GAME.LUA`
-    - `HUD.LUA`
-    - `CHAT.LUA`
-    - `MINIGAME.LUA`
-- [Constants](#constants)
-  - Roles (`ROLE_*`)
-  - Game messages
-  - Win reasons (`WIN_*`)
-  - Time Zones (`TIMEZONE_*`)
-  - Time Warp (`TWS_*`)
-
 ## Functions
 
 ## `INIT.LUA`

@@ -1,6 +1,6 @@
-## Functions
+# Functions
 
-### Customisation API
+## Customisation API
 
 There is a customization function defined in the [<code>MM</code>](./MM_Userdata_Structure.md#the-core-mm-table) table inside the code which allows you to create your own "sub-mods" for the Murder Mystery gametype. 
 
@@ -8,7 +8,7 @@ There is a customization function defined in the [<code>MM</code>](./MM_Userdata
 | --- | --- |
 | <code>**MM.AddLang**(*string* index, *table* lang)</code> | Add a translation into MM. <code>index</code> is usually a 2 or 3 characters long name of the language. For example `"EN"` shows that the language is English. <code>table</code> is the translation data itself. The format of the <code>table</code> can be found [here](../LUA/TEXT/EN.LUA).<br>*Note:* Index should be all characters **UPPERCASE** otherwise it won't be accesible! |
 
-### Globally used functions
+## Globally used functions
 
 Functions that are used in more than one script
 
@@ -25,7 +25,7 @@ Functions that are used in more than one script
 | <code>**valid**(* arg)</code> | *boolean* | Simply checks if both <code>arg</code> and <code>arg.valid</code> are true. |
 | <code>**SOC_IsTrue**(* arg)</code> | *boolean* | Returns `true` if the <code>arg</code> says so (<code>"true"</code> as string will return `true`). Useful only for boolean-based SOC arguments. |
 
-### Main game logic
+## Main game logic
 
 These are the functions that are used in the main game logic script:
 
@@ -51,7 +51,7 @@ These are the functions that are used in the main game logic script:
 | <code>**MM_PunishPlayer**(*player_t* player, *string* message, [*boolean* ban?])</code> | *nil* | Kick player from the game or ban if <code>ban?</code> is set. <code>message</code> is the kick/ban message.<br>*Note:* If the player who is going to be punished is the host, SRB2 automatically closes for this player, causing the server to shut down. |
 | <code>**MM_GetWepCfgFlags**(*int* role)</code> | *int* | Returns the Weapon Configuration Flags for the given role. This function usually returns the lower 2 bits of the 4-bit configuration value, however, when the Showdown Duel is active the higher 2 bits are returned. This function always returns `0` for <code>ROLE_CIVILIAN</code> because this role has different weapon configuration values. |
 
-### HUD Library
+## HUD Library
 
 Functions for HUD rendering code
 
@@ -73,7 +73,7 @@ Functions for HUD rendering code
 | <code>**V_GetTextPatchOffsetY**(*string* language, *string* patchname)</code> | *int* | Get the Patch's <code>y</code> offset coordinate from <code>MM.text[language][patchname.."_INFO"]</code> field (if exists). |
 | <code>**V_ScrollTextPatch_Vertical**(*string[]* patch, *int* offset, *boolean* side)</code> | *string[]* | Scroll the Text Patch vertically by <code>offset</code> pixels. By default, the patch is scrolled from right to left but if </code>side</code> is set to `true` the scroll happends from left to right istead. |
 
-### Minigames
+## Minigames
 
 Functions of global visibility for Pong 2-player Minigame
 
@@ -86,7 +86,7 @@ Functions of global visibility for Pong 2-player Minigame
 
 Here is the list of MM constants:
 
-### Roles
+## Roles
 
 | Constant        | Value | Role     |
 | --------------- | ----- | -------- |
@@ -96,7 +96,7 @@ Here is the list of MM constants:
 | `ROLE_CIVILIAN` | 3     | Civilian |
 | `ROLE_HERO`     | 4     | Hero     |
 
-### Game messages
+## Game messages
 
 Possible messages for <code>MM_ChatprintGlobal()</code>
 
@@ -112,7 +112,7 @@ Possible messages for <code>MM_ChatprintGlobal()</code>
 | `"INNO_HURT"` | *1* or *2* | "Civilian is hurt" global notice. The context of the message is different depending on who hit the Civilian: 1 - Sheriff, 2 - Hero. |
 | `"WIN"` | One of the [`WIN_*`](#win-reasons-win) constants | The end round message. `var` is the reason of the round end. |
 
-### Win reasons
+## Win reasons
 
 Win reasons for <code>MM_EndRound("WIN")</code> and <code>MM_ChatprintGlobal("WIN")</code> functions
 
@@ -124,7 +124,7 @@ Win reasons for <code>MM_EndRound("WIN")</code> and <code>MM_ChatprintGlobal("WI
 | `WIN_HEROKILLINNO`  | 4     | Hero killed the last Civilian               |
 | `WIN_NODEFENDERS`   | 5     | All Sheriffs and Heros are dead             |
 
-### Time Zones
+## Time Zones
 
 Time Zone constants tell in what timezone the player (or an object) is existing right now
 
@@ -135,7 +135,7 @@ Time Zone constants tell in what timezone the player (or an object) is existing 
 | `TIMEZONE_FUTURE_BAD`  | 3     | Bad Future  |
 | `TIMEZONE_FUTURE_GOOD` | 4     | Good Future |
 
-### Time Warp Sign
+## Time Warp Sign
 
 These constants describe in which direction in the timeline player will warp
 
@@ -145,7 +145,7 @@ These constants describe in which direction in the timeline player will warp
 | `TWS_PAST`    | 1     | Warping to Past   |
 | `TWS_FUTURE`  | 2     | warping to Future |
 
-### Weapon configurations
+## Weapon configurations
 
 The constants for the configurations flag checks
 

@@ -1,7 +1,5 @@
 ## Functions
 
-## `INIT.LUA`
-
 ### Customisation API
 
 There is a customization function defined in the [<code>MM</code>](./MM_Userdata_Structure.md#the-core-mm-table) table inside the code which allows you to create your own "sub-mods" for the Murder Mystery gametype. 
@@ -9,10 +7,6 @@ There is a customization function defined in the [<code>MM</code>](./MM_Userdata
 | Name | Description |
 | --- | --- |
 | <code>**MM.AddLang**(*string* index, *table* lang)</code> | Add a translation into MM. <code>index</code> is usually a 2 or 3 characters long name of the language. For example `"EN"` shows that the language is English. <code>table</code> is the translation data itself. The format of the <code>table</code> can be found [here](../LUA/TEXT/EN.LUA).<br>*Note:* Index should be all characters **UPPERCASE** otherwise it won't be accesible! |
-
-## `FUNCTIONS.LUA`
-
-There is a dedicated LUA script that contains the code of some MM functions. Some of those functions are used in only one LUA script and some are used globally.
 
 ### Globally used functions
 
@@ -157,5 +151,3 @@ The constants for the configurations flag checks
 | --- | --- | --- |
 | `WEPCFG_REDONLY` | 1 | Only the Weapon Slot 1 is usable (Red/Infinite rings. Knife)
 | `WEPCFG_DISABLERED` | 2 | Weapon Slot 1 is occupied by the Knife only |
-
-# That's all folks!

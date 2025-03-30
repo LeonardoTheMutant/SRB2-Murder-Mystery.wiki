@@ -220,7 +220,7 @@ To make a color swap you will need to use the <code>**V_TextPatch_SwapColor(*str
 
 # List of HUD Library functions
 
-| Name | Return value | Description  |
+| Name | Return value | Description |
 | --- | --- | --- |
 | <code>**V_LoadPatch**(*drawer* v, *string* patchName)</code> | nil | Load the Patch into the memory. The cached patch can be accesed with <code>MM.graphics[patchName]</code>. |
 | <code>**V_UnloadPatch**(*string* patchName)</code> | nil | Unload the Patch from the memory. This function simpy changes the value of <code>MM.graphics[patchName]</code> to <code>nil</code>. |
@@ -229,8 +229,8 @@ To make a color swap you will need to use the <code>**V_TextPatch_SwapColor(*str
 | <code>**V_DrawStrASCII_Center**(*drawer* v, *int* x, *int* y, *string* charset, *string* str, [*int* videoflags, [*bool* small?]])</code> | nil | Alternative to <code>**v.drawString()**</code> with the `"center"` alignment flag. Uses <code>**V_DrawStrASCII()**</code> to render the string relatively centered. The <code>x</code> coordinate is the center. |
 | <code>**V_DrawStrASCII_Right**(*drawer* v, *int* x, *int* y, *string* charset, *string* str, [*int* videoflags, [*bool* small?]])</code> | nil | Alternative to <code>**v.drawString()**</code> with the `"right"` alignment flag. Uses <code>**V_DrawStrASCII()**</code> to render the string right-aligned. The <code>x</code> coordinate is the right edge of the string. |
 | <code>**V_StrWidthASCII**(*string* str, [*int* videoflags, [*bool* small?]])</code> | *int* | Alternative to the <code>**v.stringWidth**()</code> but for <code>**V_DrawStrASCII**()</code> drawing function. Get the width of the string in pixels, arguments like <code>videoflags</code> or <code>scale</code> are also accounted in the final size. |
-| <code>**V_ConvertStringColor**(*string* str)</code> | *string* | Converts the SRB2 text coloring symbols in <code>str</code> to MM format. Used for <code>**V_DrawStrASCII()**</code> function as it uses a different text coloring format. **Murder Mystery string format** is explained [here](./MM_HUD_Library.md). |
-| <code>**V_ConvertStringColor2**(*string* str)</code> | *string* | Converts the MM text coloring symbols in <code>str</code> to SRB2 format. Used for <code>**v.drawString()**</code> to render the MM-formatted strings. **Murder Mystery string format** is explained [here](./MM_HUD_Library.md). |
+| <code>**V_ConvertStringColor**(*string* str)</code> | *string* | Converts the SRB2 text coloring symbols in <code>str</code> to MM format. Used for <code>**V_DrawStrASCII()**</code> function as it uses a different text coloring format. |
+| <code>**V_ConvertStringColor2**(*string* str)</code> | *string* | Converts the MM text coloring symbols in <code>str</code> to SRB2 format. Used for <code>**v.drawString()**</code> to render the MM-formatted strings. |
 | <code>**V_DrawTextPatch**(*drawer* v, *int* x, *int* y, *int* xoff, *int* yoff, string[]* data, *int* flags)</code> | nil | Draws a patch using the <code>data</code> in a text form at (x, y) coordinates (with the offset set by <code>xoff</code> and <code>yoff</code>). <code>data</code> is a table of strings, each table element represents a row and each symbol in <code>data[row]</code> corresponds to the color value from the SRB2's palette. |
 | <code>**V_TextPatchWidth**(*string[]* data)</code> | *int* | Returns the width of the Text Patch in pixels. |
 | <code>**V_TextPatch_SwapColor**(*string[]* data, *int* sourceColor, *int* targetColor)</code> | *string[]* | Swaps each <code>sourceColor</code> pixel to <code>targetColor</code> in a Patch. This function returns the Patch with the swapped colors. |

@@ -13,7 +13,7 @@ Music lumps in SRB2, just like any lumps, have to follow the 8-character filenam
 In PK3 file, all music lumps must be placed inside a `/Music` directory to be recognized by SRB2
 
 # MM Music slots
-Murder Mystery (from version `1.2`) is using a a dynamic music slot system to make the music modification with other add-ons much easier. The music in MM can be categorized as follows:
+Murder Mystery (from version `1.2`) is using a dynamic music slot system to make the music modification with other add-ons much easier. The music in MM can be categorized as follows:
 - Map music
 - Intermission/Ending theme
 - Showdown Duel theme
@@ -23,28 +23,30 @@ Murder Mystery (from version `1.2`) is using a a dynamic music slot system to ma
 This is perhaps the most straightforward type of music. It relies on the vanilla SRB2 functionality of loading music tracks for the specific map(s). You can have (practically) unlimited amount of map music lumps in your add-on. There are three ways to load a music track for the map:
 
 ### Loading music by the Extended Map number
-The easiest way to load a music track for your map is to name the music lump by the map's extended number. For example, if your map has the extended number of `MAP01`, your music lump must be named as `#_MAP01M`, where `#` is the type of music (`D` for MIDI, `O` for Digital). `M` at the end of the music lump name is essential, so do not forget about it!
+The simpliest way to load a music track for your map is to name the music lump by the map's extended number. For example, if your map has the extended number of `MAP01`, your music lump must be named as `#_MAP01M`, where `#` is the type of music (`D` for MIDI, `O` for Digital). `M` at the end of the music lump name is essential, so do not forget about it! This method is based on One-to-One relation (one map - one track)
 
 ### Loading music by SOC
 An alternative way of loading music is to specify a specific music lump for your map in SOC. This way, you can tell multiple maps to use the same music track. All you have to do is write the following line in your SOC:
 ```
 Music = ######
 ```
-`######` is the 6-character wide name of the music lump (without the 2-character prefix)
+`######` is the 6-character wide name of the music lump (without the 2-character prefix). This method is based on Many-to-One relation (multiple maps -  one track)
 
 ### Loading music with triggers in the map
-The 3rd way of loading music is to place a special trigger that will tell SRB2 to load a specified track. It can also be used to change the track mid-level. All you have to do is to create a trigger that will activate the linedef of type `413 - Change Music`. Visit [SRB2 Wiki](https://wiki.srb2.org/wiki/Linedef_type_413) for details on this linedef executor. You can use multiple music lumps for the map with the help of this linedef.
+The 3rd way of loading music is to place a special trigger in the map that will tell SRB2 to load a specified track. It can also be used to change the track mid-level. All you have to do is to create a trigger in the map that will activate the linedef of type `413 - Change Music`. Visit [SRB2 Wiki](https://wiki.srb2.org/wiki/Linedef_type_413) for details on this linedef executor. You can use multiple music lumps for the map with the help of this linedef. This method is based on One-to-Many relation (one map - multiple tracks)
 
 ## Intermission/Ending theme
 Intermission themes in MM are used to underline the type of the round ending. The theme music lumps of this type require to have a specific lump name to work in MM. Here is the list of all 7 intermission music slots (without the lump type prefix):
 
-`MM_TIE` - Tie.
-`MMEND0` - "The PONG ending". This track is played when 2 players were playing pong but the round time has ran out.
-`MMEND1` - Murderer ending. Murderers were able to kill every player.
-`MMEND2` - Civilian ending. Sheriffs, Heroes or Civilians were able to eliminate all Murderers.
-`MMEND3` - Murderous Sheriff ending. Sheriff has killed the last Innocent, thus making the Murderers victorious.
-`MMEND4` - Murderous Hero ending. Hero has killed the last Innocent, thus making the Murderers victorious.
-`MMEND5` - No defenders ending. Murderers have killed all Sheriff & Heroes, leaving Civilians unprotected, this making the Murderers victorious.
+| Music Lump name | Desciption |
+| --- | --- |
+| `MM_TIE` | Tie |
+| `MMEND0` | "The PONG ending". This track is played when 2 players were playing pong but the round time has ran out |
+| `MMEND1` | Murderer ending. Murderers were able to kill every player |
+| `MMEND2` | Civilian ending. Sheriffs, Heroes or Civilians were able to eliminate all Murderers |
+| `MMEND3` | Murderous Sheriff ending. Sheriff has killed the last Innocent, thus making the Murderers victorious |
+| `MMEND4` | Murderous Hero ending. Hero has killed the last Innocent, thus making the Murderers victorious |
+| `MMEND5` | No defenders ending. Murderers have killed all Sheriff & Heroes, leaving Civilians unprotected, this making the Murderers victorious |
 
 All 7 of these slots have to be populated
 

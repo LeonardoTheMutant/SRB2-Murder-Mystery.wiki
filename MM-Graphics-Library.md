@@ -1,186 +1,17 @@
-# Extended ASCII string renderer
+# UTF-8 string renderer
 
-## Understanding the concept
-This library includes custom functions for string rendering. They allow to draw strings with characters ranged from 0x80 to 0xFF (128 - 255 in decimal)(also known as Extended ASCII characters) on HUD. In vanilla SRB2 this range of characters is used by text coloring and transparency symbols.
-<br><br>
-To explain the "Extended ASCII" thing we have to get deep into the long and boring details...
-<br><br>
-Let's take this LUA-formatted string for an example:<br>
-<code>"\xD0\x9F\xD1\x80\xD0\xB8\xD0\xB2\xD1\x96\xD1\x82 \xD1\x81\xD0\xB2\xD1\x96\xD1\x82\xD0\xB5!"</code><br>
-Standard HUD rendering functions in BLUA (this is what Lua 5.1 modification in SRB2 is officially called) will display this string as a mess because all of these characters marked by hexadecimal values are setting the color and the transparency of the text. If you take the ***Windows1251*** encoding as a base and try to manually decode this string you will get something like this:<br>
-<code>"Привіт світе!"</code><br>
-which means "Hello world!" in Ukrainian.
-<br><br>
-Let's take a look at this string now:<br>
-<code>"Witaj \x9Cwiecie!"</code><br>
-This is supposed to be a Polish text saying "Hello world!". ***Windows1251*** will not help here because it's designed for Cyrillic. Polish is a Latin-based language and like European languages, it has its own native symbols. Those symbols can be found in the ***Windows1250*** code page. If you decode this string with that code page you will now get<br>
-<code>Witaj świecie!</code><br>
-which looks readable now.
-<br><br>
-Now lets get into the "under the hood" details and how you can print such strings in SRB2 yourself with this library
-<br><br>
-Functions like <code>**V_DrawStrASCII()**</code>, <code>**V_DrawStrASCII_Center()**</code> and <code>**V_DrawStrASCII_Right()**</code> are designed to print strings with Extended ASCII symbols. Still, this is not enough to actually print strings like these because you're missing the font for the characters (more specifically, font graphics/patches). `SRB2.pk3` contains graphics for the printable Standard ASCII characters only (0x19-0x7E range, 25-126 in decimal). You need the graphics for **every single extended character** you are going to use.
-<br><br>
-Let's imagine that we are making a Greek translation of Murder Mystery. We use ***Windows1253*** as our base. We make the font graphics and name them like `"1253C###"` (`###` is a decimal number that corresponds to a character in that code page). Our prefix for Greek code page is `"1253C"` because we named files like that. Now we need to tell our Rendering Functions to use these files as graphics for Greek letters. The 4th argument in the <code>**V_DrawStrASCII()**</code> function specifies the character set prefix to use. In case of the **Language Files** for the LTM's Murder Mystery we simply need to include the `"CHARSET"` key to the LUA table and set its value to the Character Set prefix we got. The final result should look something like this:
+The Graphics Library used in MM allows to render UTF-8 encoded strings in SRB2. Such feature was primarily developed to make the in-mod translation process easier and more readable as well as to replace the old Extended ASCII encoding systems. The feature is quite simple: Put a string (with non-English characters) in an UTF-8 encoded `.lua` file and then call the <code>V_DrawUnicode()</code> function to render the string. Unicode characters from `U+0010` to `U+FFFF` are supported by the renderer. The font for each Unicode character is taken from the `UNIC####` graphics lump (MM automatically scans for the loaded graphics with such name pattern), where `####` is the Unicode character number **in hexadecimal form**. *Please take into consideration that the renderer relies on the 8x8 pixel font for the Unicode characters*.
 
-```lua
-    MM.AddLang("GR", {
-        ["VERSION"] = "1.0", --don't forget about the compatibility!
-        ["AUTHOR"] = "Sonic",
-        ["NONASCII"] = true, --little outdated name but we set this to show that this language is not Latin-based
-        ["CHARSET"] = "1253C", --this is the font graphic file prefix that we needed!
-        ["MM"] = "Murder Mystery in Greek",
-        ...
-    })
-```
 
-And now when we kindly ask the <code>**V_DrawStrASCII()**</code> function (or the game type) to print the Delta character (Δ, `0xC4` in hex, 192 in decimal) the function will try to load the file by the name of `"1253C192"` and draw this graphic on the screen. Wow, it works now! Amazing isn't it?
-<br><br>
-In theory, you can create your character encoding standard that no one will understand. The possibilities are endless.
-<br><br>
-Things get a little bit complicated when it comes to the text coloring since characters like `0x80` or `0x85` are now reserved for your character encoding. <code>**V_DrawStrASCII()**</code>, like <code>**v.draw()**</code>, supports up to 16 text colors, but as color codes it uses characters ranged from `0x10` to `0x1F`. Note that **translucency is not supported in MM Strings** (there are no free character ranges left to implement this). This is one of the cons of the MM String Renderers.
-<br><br>
-Let's say you want to use this cool string format with colors but you don't want to rewrite your 50+ Kilobytes of text to convert every color code manually. <code>**V_ConvertStringColor()**</code> exists just for this purpose - it converts SRB2 color codes in your string to MM format and as a return value it returns your modified string. You can do vise-versa with the <code>**V_ConvertStringColor2()**</code> function which converts MM color codes to vanilla SRB2 ones. Just remember to use MM strings with <code>**V_DrawStrASCII()**</code> and regular SRB2 strings with <code>**v.drawString()**</code> because they're not compatible with each other.
-<br><br>
+## Color & translucency codes in a UTF-8 string
 
-## MM Text Color codes
-List of Text Color codes for <code>**V_DrawStrASCII()**</code> function. Very similar to the [vanilla SRB2 color codes](http://wiki.srb2.org/wiki/Lua#Special_characters)
+Color & Translucency work nearly identically to the vanilla SRB2 but require some workaround. Because both  SRB2 and the Unicode standard use the `U+0080`-`U+00FF` character range, 2 additional text codes were implemented to manipulate the text color & translucency effects.
+| ASCII/Unicode Value | Escape code | Description |
+| --- | --- | --- |
+| 1 | `\1` | **Start of Header**. This code will tell the UTF-8 renderer to interpret the next byte in the string as the SRB2 text color & translucency code instead of the Unicode character. |
+| 4 | `\4` | **End of Text**. Clear the text color & translucency effects. A shortcut to the `\1\x80` byte sequence. |
 
-| Decimal |  Hexadecimal | Color | Example |
-| --- | --- | --- | --- | 
-| \16 | \x10 | White/Reset | ![White](http://wiki.srb2.org/w/images/f/f7/Sampletext-none.png) |
-| \17 | \x11 | Magenta[1] | ![Magenta](http://wiki.srb2.org/w/images/3/3f/Sampletext-magenta.png) |
-| \18 | \x12 | Yellow | ![Yellow](http://wiki.srb2.org/w/images/5/52/Sampletext-yellow.png) |
-| \19 | \x13 | Green | ![Green](http://wiki.srb2.org/w/images/f/fe/Sampletext-green.png) |
-| \20 | \x14 | Blue | ![Blue](http://wiki.srb2.org/w/images/d/db/Sampletext-blue.png) |
-| \21 | \x15 | Red | ![Red](http://wiki.srb2.org/w/images/d/d7/Sampletext-red.png) |
-| \22 | \x16 | Gray | ![Gray](http://wiki.srb2.org/w/images/f/fd/Sampletext-gray.png) |
-| \23 | \x17 | Orange | ![Orange](http://wiki.srb2.org/w/images/f/fa/Sampletext-orange.png) |
-| \24 | \x18 | Cyan | ![Cyan](http://wiki.srb2.org/w/images/0/0a/Sampletext-sky.png) |
-| \25 | \x19 | Purple | ![Purple](http://wiki.srb2.org/w/images/8/88/Sampletext-purple.png) |
-| \26 | \x1A | Aqua | ![Aqua](http://wiki.srb2.org/w/images/7/7a/Sampletext-aqua.png) |
-| \27 | \x1B | Peridot | ![Peridot](http://wiki.srb2.org/w/images/f/fd/Sampletext-peridot.png) |
-| \28 | \x1C | Azure | ![Azure](http://wiki.srb2.org/w/images/6/6b/Sampletext-azure.png) |
-| \29 | \x1D | Brown | ![Brown](http://wiki.srb2.org/w/images/f/f1/Sampletext-brown.png) |
-| \30 | \x1E | Pink | ![Pink](http://wiki.srb2.org/w/images/b/bc/Sampletext-rosy.png) |
-| \31 | \x1F | Black/Inverted | ![Black](http://wiki.srb2.org/w/images/f/f6/Sampletext-inverted.png) |
-
-[1]: The text renderer in the `MMHELP` in-game command does not interpret this code correctly and does not color the text
-
-## Extended ASCII Character Sets
-
-List of Extended ASCII tables and the available characters which are included in MM. You can also see the characters directly in the game by using the `MMCHARSET [charset_prefix]` console command (available only in developer builds of the add-on)
-
-### Windows1250 (1250C)
-
-Based on [Windows1250](https://wikipedia.org/wiki/Windows-1250) code page.
-Central and Eastern European Latin-based languages such as Polish, Czech, Slovak, Hungarian, German
-
-<table>
-    <tr>
-        <th></th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th>
-    </tr>
-    <tr>
-        <th>8</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Š</td><td></td><td>Ś</td><td>Ť</td><td>Ž</td><td>Ź</td>
-    </tr>
-    <tr>
-        <th>9</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>š</td><td></td><td>ś</td><td>ť</td><td>ž</td><td>ź</td>
-    </tr>
-    <tr>
-        <th>A</th><td></td><td></td><td></td><td>Ł</td><td></td><td>Ą</td><td></td><td></td><td></td><td></td><td>Ş</td><td></td><td></td><td></td><td></td><td>Ż</td>
-    </tr>
-    <tr>
-        <th>B</th><td></td><td></td><td></td><td>ł</td><td></td><td></td><td></td><td></td><td></td><td>ą</td><td>ş</td><td></td><td>Ľ</td><td></td><td>ľ</td><td>ż</td>
-    </tr>
-    <tr>
-        <th>C</th><td>Ŕ</td><td></th><td></th><td></th><td>Ä</th><td></th><td>Ć</td><td>Ç</td><td>Č</td><td>É</td><td>Ę</td><td>Ë</td><td>Ě</td><td>Í</td><td>Î</td><td>Ď</td>
-    </tr>
-    <tr>
-        <th>D</th><td></td><td>Ń</td><td>Ň</td><td>Ó</td><td>Ô</td><td>Ő</td><td>Ö</td><td></td><td>Ř</td><td></td><td>Ú</td><td>Ű</td><td>Ü</td><td>Ý</td><td></td><td>ß</td>
-    </tr>
-    <tr>
-        <th>E</th><td>ŕ</td><td>á</td><td>â</td><td>ă</td><td>ä</td><td></td><td>ć</td><td>ç</td><td>č</td><td>é</td><td>ę</td><td>ë</td><td>ě</td><td>í</td><td>î</td><td>ď</td>
-    </tr>
-    <tr>
-        <th>F</th><td></td><td>ń</td><td>ň</td><td>ó</td><td>ô</td><td>ő</td><td>ö</td><td></td><td>ř</td><td></td><td>ú</td><td>ű</td><td>ü</td><td>ý</td><td></td><td></td>
-    </tr>
-</table>
-
-<hr>
-
-### Windows1251 (1251C)
-
-Based on [Windows1251](https://wikipedia.org/wiki/Windows-1251) codepage.
-Cyrillic languages such as Russian, Ukrainian, Belarussian, Bulgarian, Macedonian
-
-<table>
-    <tr>
-        <th></th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th>
-    </tr>
-    <tr>
-        <th>8</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
-    </tr>
-    <tr>
-        <th>9</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
-    </tr>
-    <tr>
-        <th>A</th><td></td><td></td><td></td><td></td><td></td><td>Ґ</td><td></td><td></td><td>Ё</td><td></td><td>Є</td><td></td><td></td><td></td><td></td><td>Ї</td>
-    </tr>
-    <tr>
-        <th>B</th><td></td><td></td><td>І</td><td>і</td><td>ґ</td><td></td><td></td><td></td><td>ё</td><td></td><td>є</td><td></td><td></td><td></td><td></td><td>ї</td>
-    </tr>
-    <tr>
-        <th>C</th><td>А</td><td>Б</th><td>В</th><td>Г</th><td>Д</th><td>Е</th><td>Ж</td><td>З</td><td>И</td><td>Й</td><td>К</td><td>Л</td><td>М</td><td>Н</td><td>О</td><td>П</td>
-    </tr>
-    <tr>
-        <th>D</th><td>Р</td><td>С</td><td>Т</td><td>У</td><td>Ф</td><td>Х</td><td>Ц</td><td>Ч</td><td>Ш</td><td>Щ</td><td>Ъ</td><td>Ы</td><td>Ь</td><td>Э</td><td>Ю</td><td>Я</td>
-    </tr>
-    <tr>
-        <th>E</th><td>а</td><td>б</td><td>в</td><td>г</td><td>д</td><td>е</td><td>ж</td><td>з</td><td>и</td><td>й</td><td>к</td><td>л</td><td>м</td><td>н</td><td>о</td><td>п</td>
-    </tr>
-    <tr>
-        <th>F</th><td>р</td><td>с</td><td>т</td><td>у</td><td>ф</td><td>х</td><td>ц</td><td>ч</td><td>ш</td><td>щ</td><td>ъ</td><td>ы</td><td>ь</td><td>э</td><td>ю</td><td>я</td>
-    </tr>
-</table>
-
-<hr>
-
-### Windows1254 (1254C)
-
-Based on [Windows1254](https://wikipedia.org/wiki/Windows-1254) codepage.
-Similar to [Windows1252](https://wikipedia.org/wiki/Windows-1252) but also supports Turkish letters
-
-<table>
-    <tr>
-        <th></th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th>
-    </tr>
-    <tr>
-        <th>8</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Š</td><td></td><td></td><td></td><td></td><td></td>
-    </tr>
-    <tr>
-        <th>9</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>š</td><td></td><td></td><td></td><td></td><td>Ÿ</td>
-    </tr>
-    <tr>
-        <th>A</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
-    </tr>
-    <tr>
-        <th>B</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
-    </tr>
-    <tr>
-        <th>C</th><td>À</td><td>Á</th><td>Â</th><td>Ã</th><td>Ä</th><td></th><td></td><td>Ç</td><td>È</td><td>É</td><td>Ê</td><td>Ë</td><td>Ì</td><td>Í</td><td>Î</td><td>Ï</td>
-    </tr>
-    <tr>
-        <th>D</th><td>Ğ</td><td>Ń</td><td>Ň</td><td>Ó</td><td>Ô</td><td>Ő</td><td>Ö</td><td></td><td></td><td>Ù</td><td>Ú</td><td>Û</td><td>Ü</td><td>İ</td><td>Ş</td><td>ß</td>
-    </tr>
-    <tr>
-        <th>E</th><td>à</td><td>á</td><td>â</td><td>ã</td><td>ä</td><td></td><td></td><td>ç</td><td>è</td><td>é</td><td>ê</td><td>ë</td><td>ì</td><td>í</td><td>î</td><td>ï</td>
-    </tr>
-    <tr>
-        <th>F</th><td>ğ</td><td>ñ</td><td>ò</td><td>ó</td><td>ô</td><td>ő</td><td>ö</td><td></td><td></td><td>ù</td><td>ú</td><td>û</td><td>ü</td><td>ı</td><td>ş</td><td>ÿ</td>
-    </tr>
-</table>
-
-<hr>
+***Example:*** <code>"This is a \1\x85Red\4 colored text with a \1\xB0translucency\4 effect applied"</code>
 
 # Text Patches
 
@@ -222,18 +53,17 @@ To make a color swap you will need to use the <code>**V_TextPatch_SwapColor(*str
 
 | Name | Return value | Description |
 | --- | --- | --- |
-| <code>**V_LoadPatch**(*drawer* v, *string* patchName)</code> | nil | Load the Patch into the memory. The cached patch can be accesed with <code>MM.graphics[patchName]</code>. |
+| <code>**V_LoadPatch**(*drawer* v, *string* patchName)</code> | nil | Load (precache) the Patch into the memory. The cached patch can be accesed with <code>MM.graphics[patchName]</code>. |
 | <code>**V_UnloadPatch**(*string* patchName)</code> | nil | Unload the Patch from the memory. This function simpy changes the value of <code>MM.graphics[patchName]</code> to <code>nil</code>. |
-| <code>**V_LoadCharset**(*drawer* v, *string* name)</code> | nil | Load the Character Set into the part of memory dedicated to storing Character Set patch graphics (<code>MM.graphics.charset</code>). <code>name</code> is the 5-sign (no more, no less) patch prefix. This function will try to load all character patches named as `XXXXX###` where XXXXX is <code>name</code> and ### is a 3-digit number from 0 to 255. |
-| <code>**V_DrawStrASCII**(*drawer* v, *int* x, *int* y, *string* charset, *string* str, [*int* videoflags, [*bool* small?]])</code> | nil | An alternative to <code>**v.drawString()**</code>. This function supports text rendering in different character encodings. <code>charset</code> specifies the character set to use (the character set has to be preloaded into the memory with <code>**V_loadCharset()**</code>). <code>str</code> is the string to render. If <code>small?</code> is set to `true`, it will draw the string in half of the normal size<br>*Note:* Each character from the Extended ASCII range (0x80-0xFF) should be typed as an escape code of the character (<code>\x##</code> format for Hexadecimal) in <code>str</code> string. |
-| <code>**V_DrawStrASCII_Center**(*drawer* v, *int* x, *int* y, *string* charset, *string* str, [*int* videoflags, [*bool* small?]])</code> | nil | Alternative to <code>**v.drawString()**</code> with the `"center"` alignment flag. Uses <code>**V_DrawStrASCII()**</code> to render the string relatively centered. The <code>x</code> coordinate is the center. |
-| <code>**V_DrawStrASCII_Right**(*drawer* v, *int* x, *int* y, *string* charset, *string* str, [*int* videoflags, [*bool* small?]])</code> | nil | Alternative to <code>**v.drawString()**</code> with the `"right"` alignment flag. Uses <code>**V_DrawStrASCII()**</code> to render the string right-aligned. The <code>x</code> coordinate is the right edge of the string. |
-| <code>**V_StrWidthASCII**(*string* str, [*int* videoflags, [*bool* small?]])</code> | *int* | Alternative to the <code>**v.stringWidth**()</code> but for <code>**V_DrawStrASCII**()</code> drawing function. Get the width of the string in pixels, arguments like <code>videoflags</code> or <code>scale</code> are also accounted in the final size. |
-| <code>**V_ConvertStringColor**(*string* str)</code> | *string* | Converts the SRB2 text coloring symbols in <code>str</code> to MM format. Used for <code>**V_DrawStrASCII()**</code> function as it uses a different text coloring format. |
-| <code>**V_ConvertStringColor2**(*string* str)</code> | *string* | Converts the MM text coloring symbols in <code>str</code> to SRB2 format. Used for <code>**v.drawString()**</code> to render the MM-formatted strings. |
+| <code>**V_LoadUnicode**(*drawer* v, *int* character)</code> | nil | Load (precache) the Unicode character graphic into the memory dedicated to storing the precached font graphics (<code>MM.graphics.unicode</code> table). The function searches for the graphics lump called as `UNIC####`, where `####` is the hexadecimal form of the <code>character</code> argument. <code>character</code> can range from `0` to `65535` (`0xFFFF` in hex). This function is called automatically by <code>**V_GetUnicodePatch**()</code> function during the render process for each unloaded, but required to display, character |
+| <code>**V_GetUnicodePatch**(*drawer* v, *int* character)</code> | *patch_t* | A function to retrieve a font graphic for the Unicode character from the <code>MM.graphics.unicode</code> table. If the font graphic is not loaded, a <code>V_LoadUnicode()</code> function is called and then the *patch_t* graphic is returned. This is a safe way to get the font graphic rather than directly accessing the <code>MM.graphics.unicode</code> table. |
+| <code>**V_DrawStrUnicode**(*drawer* v, *int* x, *int* y, *string* str, [*int* videoflags, [*bool* small?]])</code> | nil | An alternative to <code>**v.drawString()**</code>. <code>str</code> is the string (encoded in UTF-8) to render. If <code>small?</code> is set to `true`, it will draw the string in half of the normal size. **This function calls <code>V_GetUnicodePatch()</code> and <code>V_LoadUnicode()</code> functions during runtime to load the missing font graphics into the memory** |
+| <code>**V_DrawStrUnicode_Center**(*drawer* v, *int* x, *int* y, *string* str, [*int* videoflags, [*bool* small?]])</code> | nil | An alternative to <code>**v.drawString()**</code> with the `"center"` alignment flag. Uses <code>**V_DrawStrUnicode()**</code> to render the string relatively centered. The <code>x</code> coordinate is the center. |
+| <code>**V_DrawStrUnicode_Right**(*drawer* v, *int* x, *int* y, *string* str, [*int* videoflags, [*bool* small?]])</code> | nil | An alternative to <code>**v.drawString()**</code> with the `"right"` alignment flag. Uses <code>**V_DrawStrUnicode()**</code> to render the string right-aligned. The <code>x</code> coordinate is the right edge of the string. |
+| <code>**V_StrWidthUnicode**(*string* str, [*int* videoflags, [*bool* small?]])</code> | *int* | An alternative to the <code>**v.stringWidth**()</code> but for <code>**V_DrawStrUnicode**()</code> drawing function. Get the width of the UTF-8 string in pixels, arguments like <code>videoflags</code> or <code>scale</code> are also accounted in the final size. |
 | <code>**V_DrawTextPatch**(*drawer* v, *int* x, *int* y, *int* xoff, *int* yoff, string[]* data, *int* flags)</code> | nil | Draws a patch using the <code>data</code> in a text form at (x, y) coordinates (with the offset set by <code>xoff</code> and <code>yoff</code>). <code>data</code> is a table of strings, each table element represents a row and each symbol in <code>data[row]</code> corresponds to the color value from the SRB2's palette. |
 | <code>**V_TextPatchWidth**(*string[]* data)</code> | *int* | Returns the width of the Text Patch in pixels. |
 | <code>**V_TextPatch_SwapColor**(*string[]* data, *int* sourceColor, *int* targetColor)</code> | *string[]* | Swaps each <code>sourceColor</code> pixel to <code>targetColor</code> in a Patch. This function returns the Patch with the swapped colors. |
 | <code>**V_GetTextPatchOffsetX**(*string* language, *string* patchname)</code> | *int* | Get the Patch's <code>x</code> offset coordinate from <code>MM.text[language][patchname.."_INFO"]</code> field (if exists). |
 | <code>**V_GetTextPatchOffsetY**(*string* language, *string* patchname)</code> | *int* | Get the Patch's <code>y</code> offset coordinate from <code>MM.text[language][patchname.."_INFO"]</code> field (if exists). |
-| <code>**V_ScrollTextPatch_Vertical**(*string[]* patch, *int* offset, *boolean* side)</code> | *string[]* | Scroll the Text Patch vertically by <code>offset</code> pixels. By default, the patch is scrolled from right to left, but if </code>side</code> is set to `true`, the patch is scrolled from left to right istead. |
+| <code>**V_ScrollTextPatch_Vertical**(*string[]* patch, *int* offset, *boolean* side)</code> | *string[]* | Scroll the Text Patch vertically by <code>offset</code> pixels. By default, the patch is scrolled from right to left, but if </code>side</code> is set to `true`, the patch is scrolled from left to right instead. |

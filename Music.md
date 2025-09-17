@@ -1,5 +1,103 @@
+### Maps
+| Name | Title | Composers/Arrangers | Origin | Uses/Notes |
+| --- | --- | --- | --- | --- |
+| MAPK0M | Balancing Act | Andrew Bassett | Freedoom: Phase 2 v0.12.1 | MAPK0 - Abandoned Shelter |
+| MAPK1M | Fear | Discoholic | Freedoom: Phase 2 v0.13.0 | MAPK1 - Vineyard Castle |
+| MAPK2M | Syntax Error | Lola "BlueWorrior" Harvey | Freedoom: Phase 2 v0.13.0 | MAPK2 - Peridot Park |
+| MAPK3M | Inside the Ruins | Korp | Freedoom: Phase 2 October 15 2022 Build | MAPK3 - Mountain Fort |
+| MAPK4M | Under Maintenance | Lola "BlueWorrior Harvey | Freedoom: Phase 2 v0.13.0 | MAPK4 - West City Zone |
+| MAPK5M | Dam | Graeme Norgate | Goldeneye 007 (Nintendo 64) | MAPK5 - Dam |
+| MAPK7M | Rough Landing | Korp | Freedoom: Phase 2 v0.13.0 | Note: This is a remix of "dave3d08.mid" by jute. Use: MAPK7 - Space Mesa |
+| MAPK8M | AimShootKill | Tom Mustaine | Final DOOM: TnT: Evilution | MAPK8 - 8-Ball Hotel |
+| MAPK9M | Evilflower Zone | Shadow Hog | Sonic Robo Blast 2 (Pre-2.2) | MAPK9 - Greenflower Zone (MM Edition) |
+| MAPKAM | Bright Sound | Fumie Kumatani | Sonic Adventure 2 | Note: The MIDI is by José. Use: MAPKA - Mirage Express |
+| MAPKBM | Smoke and Mirrors | Lee Jackson | Rise of the Triad | MAPKB - Railway Station |
+| MAPKEM | Theme of Tara | Iku Mizutani | Metal Gear (MSX) | MAPKE - Shadow Moses Island |
+| MAPKFM | Theme of Holly | Kazuki Muraoka & Norihiko Hibino | Metal Gear 2: Solid Snake (MSX) | Note: The MIDI is by Nathaniel Lind. Use: MAPKF - Merry Peak |
+| MAPKGM | Concept of Technology | Korp | Freedoom: Phase 2 v0.13.0 | MAPKG - Aztec Zone |
+
+### MAPKC - Stauf's Mansion
+Original game soundtrack from _**The 11th Hour: The Sequel to The 7th Guest**_ and _**The 7th Guest**_
+Composed by the Fat Man and Team Fat
+| Name | Title | Uses/Notes |
+| --- | --- | --- |
+| 11H_00 | Hey Conductor | Plays in the Foyer. |
+| 11H_01 | Pool Balls | Plays in the Library. |
+| 11H_02 | Sadness | Plays in the Music Room. |
+| 11H_03 | Kitchen | Plays in the Kitchen. |
+| 11H_04 | Pool Balls (Alt.) | Plays in the Dining Room. |
+| 11H_05 | Creep | Plays in the Upstairs Hallway. |
+| 11H_06 | In the Walls II | Plays in the Foyer-Gallery Passage. |
+| 11H_07 | Gallery | Plays in the Gallery. |
+| 11H_08 | Ghost of Bo | Plays in Hamilton Temple's Bedroom. |
+| 11H_09 | Long Jazzy End of XMusic Box | Plays in the Game Room. |
+| 11H_0A | XMusic Box | Plays in Julia Heine's Bedroom. |
+| 11H_0B | All the Guests | Plays in Edward Knox's Bedroom. |
+| 11H_0C | Bathroom | Plays in the Bathroom. |
+| 11H_0D | Doll Room | Plays in the Doll Room. |
+| 11H_0E | Dolls of Doom | Plays in the Nursery. |
+| 11H_0F | Brian Dutton's Bedroom | Plays in Brian Dutton's Bedroom. |
+| 11H_10 | Bedspread | Plays in Martin Burden's Bedroom. |
+| 11H_11 | Mirror Puzzle | Plays in the Attic Staircase. |
+| 11H_12 | Doorbell (Short) | Plays in the Attic. |
+| 11H_13 | Rain | Plays in the Room at the top. |
+| 11H_14 | Funky Tubes | Plays in the Chapel. |
+| 11H_15 | Laboratory | Plays in the Laboratory. |
+| 11H_16 | In the Walls I | Plays in the Dutton's-Chapel Passage. |
+| 11H_17 | Bathroom (Alt.) | Plays in the Laboratory-Library Passage. |
+| 11H_18 | Basement Maze | Plays in the Basement Maze. |
+
+### MAPKD - East City Zone
+| Name | Title | Composers | Origin | Uses/Notes |
+| --- | --- | --- | --- | --- |
+| MAPKDM | Voidgaze | Korp | Freedoom: Phase 1 v0.13.0 | Plays during the Present time period. |
+| MAPKDP | Wacky Workbench 'P' Remix | Masafumi Ogata | Sonic CD (Japanese/European) | Note: The MIDI was made by Monster Iestyn. Use: Plays during the Past time period. |
+| MAPKDB | Look At Me I'm Underhalls Too | Mark "TheMisterCat" McGill-Smith | Freedoom: Phase 1 v0.13.0 | Plays during the Bad Future time period. |
+| MAPKDG | Main Code | Korp | Freedoom: Phase 1 v0.13.0 | Plays during the Good Future time period. |
+
+### MAPKH - Twin Caverns Zone
+| Name | Title | Composers/Arrangers | Origin | Uses/Notes |
+| --- | --- | --- | --- | --- |
+| MAPKHI | Cursed Cathedral | RednGreen | Super Mario World Custom Music | Note: The MIDI is by ShinkoNetCavy. Use: Plays in the Ice side of the Caves. |
+| MAPKHF | Cursed Cathedral Fire Arrangement | MinusMario | Arranged Track | Plays in the Fire side of the Caves. |
+| MAPKHM | Lava Reef Zone Remix | Stephen Patterson | Sonic & Knuckles | Plays in the Duality Temple. |
+
+### Showdown Tracks
+| Name | Title | Composers | Origin | Uses/Notes |
+| --- | --- | --- | --- | --- |
+| 11H_TR | Train Puzzle | The Fat Man and Team Fat | The 11th Hour: The Sequel to The 7th Guest | Plays exclusively in Stauf's Mansion. |
+| MGS_DL | Duel | KCE Japan Sound Team | Metal Gear Solid (PS1) | Plays exclusively in Shadow Moses Island. |
+| MMSHD0 | Target Red | Kazuki Muraoka | Metal Gear (NES) | Note: The MIDI is by Tsu Ryu and Takeuchi Yuka. Use: Plays randomly. |
+| MMSHD1 | Pressing Pursuit ~ Cornered | Masakazu Sugimori | Phoenix Wright: Ace Attorney | Plays randomly. |
+| MMSHD2 | Pressing Pursuit ~ Caught | Noriyuki Iwadare | Phoenix Wright: Trials and Tribulations | Note: The MIDI is by Seveneth. Use: Plays randomly. |
+| MMSHD3 | Rude Buster | Toby Fox | DELTARUNE | Plays randomly. |
+| MMSHD4 | Boss Theme | Naofumi Hataya | Sonic the Hedgehog 2 (Game Gear) | Note: The MIDI is by King Meteor. Use: Plays randomly. |
+| MMSHD5 | Boss Theme | Naofumi Hataya | Sonic the Hedgehog 2 (Master System) | Note: The MIDI is by SwordBolt. Use: Plays randomly. |
+| MMSHD6 | Showdown | Barry Blum | Sonic Spinball (Genesis) | Note: The MIDI is by King Meteor. Use: Plays randomly. |
+| MMSHD7 | Stormer | Samuel "Blastfrog" Oliver | Freedoom: Phase 2 v0.13.0 |  Plays randomly. |
+| MMSHD8 | Battle Against a True Hero | Toby Fox | UNDERTALE | Plays randomly. |
+
+### Suspense Tracks
+| Name | Title | Composers | Origin | Uses/Notes |
+| --- | --- | --- | --- | --- |
+| 11H_SP | I Can't Find a [hiding] Place Without Seeing Mr. Death | MinusMario | Original Track | Plays exclusively in Stauf's Mansion. |
+| CIVINS | Civilian's Instinct | MinusMario | Original Track | Plays exclusively in Abandoned Shelter. |
+| MMSUS0 | A Thrilling Theme ~ Suspense | Toshihiko Horiyama | Apollo Justice: Ace Attorney | Note: The MIDI is by Shadow Hog. Use: Plays Randomly. |
+| MMSUS1 | HOLD ON | Lamonite | Original Track | Plays Randomly. |
+
+### Intermission Tracks
+| Name | Title | Composers | Origin | Uses/Notes |
+| --- | --- | --- | --- | --- |
+| MM_TIE | No Way? No Way! | Jun Senoue | Sonic 3 & Knuckles | Plays in the "Tie" Ending. |
+| MMEND0 | Driftveil City | Hitomi Sato | Pokemon Black & White | Note: The MIDI is by BlankPoints. Use: Plays in the "2 Player Pong Game" Ending. |
+| MMEND1 | Doomguy and His Angry Band | Ivan "continuum.mid" Stanton | The Ultimate DOOM Ultimate MIDI Pack | Plays in the "Murderer" Ending. |
+| MMEND2 | FTW You 100 | Lola "BlueWorrior" Harvey | Freedoom: Phase 2 v0.13.0 | Plays in the "Civilian" Ending. |
+| MMEND3 | 007 Watch Theme | Grant Kirkhope | Goldeneye 007 (Nintendo 64) | Note: The MIDI is by Jay Reichard. Use: Plays in the "Murderous Sheriff" Ending. |
+| MMEND4 | Shhh, The Shadows Are Near | decino | Alien Vendetta MIDI Pack | Plays in the "Murderous Hero" Ending. |
+| MMEND5 | Vanilla Dome (Remix) | Jay Reichard | Super Mario World | Plays in the "No Defenders" Ending. |
+
 # Digital Soundtrack
-The base add-on of the ***LeonardoTheMutant's Murder Mystery*** does not include digital music. If you want to get the digital soundtrack for the game, please visit the [Digital Music repository](https://github.com/LeonardoTheMutant/SRB2-Murder-Mystery-DigitalMusic)
+The base add-on of ***LeonardoTheMutant's Murder Mystery*** does not include digital music. If you want to get the digital soundtrack for the game, please visit the [Digital Music repository](https://github.com/LeonardoTheMutant/SRB2-Murder-Mystery-DigitalMusic) and follow the instructions.
 
 # Music in SRB2
 For more details visit [SRB2 Wiki about Music](https://wiki.srb2.org/wiki/Sound_and_music_tutorial)

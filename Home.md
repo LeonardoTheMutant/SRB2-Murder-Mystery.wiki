@@ -1,8 +1,10 @@
 # **Welcome to the LTM's Murder Mystery Wiki!**
 
-This is the wiki for **LeonardoTheMutant’s Murder Mystery** (formely **SRB2 Murder Mystery**), a fan-made gametype for _Sonic Robo Blast 2_. Here, you’ll find everything from the gameplay functions and the sprites, the maps, and the fine tunes.
+This is the wiki for **LeonardoTheMutant’s Murder Mystery** (formerly **SRB2 Murder Mystery**), a fan-made gametype for _Sonic Robo Blast 2_ that started off on February of 2023. Here, you’ll find everything from the gameplay functions, the sprites, the maps, and the fine tunes.
 
-## **Main Pages**
+_**NOT to be confused with Saxa's/Epic! Murder Mystery, which is an entirely different SRB2 Murder Mystery project by Saxashitter and his team that started off on September of 2024.**_
+
+# **Main Pages**
 
 ## [List of MM Functions & Constants](https://github.com/LeonardoTheMutant/SRB2-Murder-Mystery/wiki/List-of-MM-Functions-&-Constants)
 

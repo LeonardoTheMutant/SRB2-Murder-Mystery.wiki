@@ -22,7 +22,7 @@ It is up to you to decide what you want your MM map to be and what you want to p
 | *Shadow Moses Island* | `MAPKE` | *N/A* | *N/A* | Mostly Indoor, Semi-Linear | ***This map is Work In Progress***<br><br>This map is based on an island from "Metal Gear Solid". |
 | *Merry Peak* | `MAPKF` | Small | Practically none | Outdoor with some Indoor, O-shape | Another snowy map meant to be on the top of the mountain. There are two outdoor areas, each connected by caves. The big one has a cliff that players can accidentally fall from into the death pit (as if falling from the peak). There are limited amount of Weapon Ring Panels and Weapon Rings scattered across the map. |
 | *Atzec* | `MAPKG` | Average | Average | Outdoor, Maze | An Aztec-inspired map. The map overall is a maze-like with places to hide. Contains a big and open pyramid area on one of its sides. The Weapon Ring Panels are scattered across the entire map. |
-| *Crystal Cave* | `MAPKH` | *N/A* | *N/A* | *N/A* | ***This map is Work In Progress***<br><br>It is supposed to be a cave divided into the Ice (Top) and Flame (bottom) parts, the gameplay is very vertical. |
+| *Twin Caverns* | `MAPKH` | *N/A* | *N/A* | *N/A* | ***This map is Work In Progress***<br><br>It is supposed to be a cave divided into the Ice (Top) and Fire (bottom) parts connected by a temple, the gameplay is very vertical. |
 
 # SOC
 

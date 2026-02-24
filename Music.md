@@ -1,4 +1,4 @@
-Murder Mystery has a total of... _**68**_ MIDI tracks in it as of the time of this revision. That's a ton, right?
+Murder Mystery has a total of... _**51**_ MIDI tracks in it as of the time of this revision. That's a ton, right?
 
 
 If you want to skip the Music list and go to the technical stuff, then click [here.](https://github.com/LeonardoTheMutant/SRB2-Murder-Mystery/wiki/Music#digital-soundtrack)
@@ -18,41 +18,9 @@ If you want to skip the Music list and go to the technical stuff, then click [he
 | `MAPK9M` | Evilflower Zone | Shadow Hog | Sonic Robo Blast 2 (Pre-2.2) | `MAPK9 - Greenflower Zone (MM Edition)` |
 | `MAPKAM` | Bright Sound | Fumie Kumatani | Sonic Adventure 2 | Note: The MIDI is by José. Use: `MAPKA - Mirage Express` |
 | `MAPKBM` | Smoke and Mirrors | Lee Jackson | Rise of the Triad | `MAPKB - Railway Station` |
-| `MAPKEM` | Theme of Tara | Iku Mizutani | Metal Gear (MSX) | `MAPKE - Shadow Moses Island` |
+| `MAPKCM` | Midwich Nightmare (Second Half) | Akira Yamaoka | SILENT HILL (PS1) | Note: This is a Digital only track. Use: `MAPKC - Midwich Elementary` |
 | `MAPKFM` | Theme of Holly | Kazuki Muraoka & Norihiko Hibino | Metal Gear 2: Solid Snake (MSX) | Note: The MIDI is by Nathaniel Lind. Use: `MAPKF - Merry Peak` |
 | `MAPKGM` | Concept of Technology | Korp | Freedoom: Phase 2 v0.13.0 | `MAPKG - Aztec Zone` |
-
-### `MAPKC - Stauf's Mansion`
-Original game soundtrack from _**The 11th Hour: The Sequel to The 7th Guest**_ and _**The 7th Guest**_
-
-Composed by the Fat Man and Team Fat
-| Name | Title | Uses/Notes |
-| --- | --- | --- |
-| `11H_00` | Hey Conductor | Plays in the Foyer. |
-| `11H_01` | Pool Balls | Plays in the Library. |
-| `11H_02` | Sadness | Plays in the Music Room. |
-| `11H_03` | Kitchen | Plays in the Kitchen. |
-| `11H_04` | Pool Balls (Alt.) | Plays in the Dining Room. |
-| `11H_05` | Creep | Plays in the Upstairs Hallway. |
-| `11H_06` | In the Walls II | Plays in the Foyer-Gallery Passage. |
-| `11H_07` | Gallery | Plays in the Gallery. |
-| `11H_08` | Ghost of Bo | Plays in Hamilton Temple's Bedroom. |
-| `11H_09` | Long Jazzy End of XMusic Box | Plays in the Game Room. |
-| `11H_0A` | XMusic Box | Plays in Julia Heine's Bedroom. |
-| `11H_0B` | All the Guests | Plays in Edward Knox's Bedroom. |
-| `11H_0C` | Bathroom | Plays in the Bathroom. |
-| `11H_0D` | Doll Room | Plays in the Doll Room. |
-| `11H_0E` | Dolls of Doom | Plays in the Nursery. |
-| `11H_0F` | Brian Dutton's Bedroom | Plays in Brian Dutton's Bedroom. |
-| `11H_10` | Bedspread | Plays in Martin Burden's Bedroom. |
-| `11H_11` | Mirror Puzzle | Plays in the Attic Staircase. |
-| `11H_12` | Doorbell (Short) | Plays in the Attic. |
-| `11H_13` | Rain | Plays in the Room at the top. |
-| `11H_14` | Funky Tubes | Plays in the Chapel. |
-| `11H_15` | Laboratory | Plays in the Laboratory. |
-| `11H_16` | In the Walls I | Plays in the Dutton's-Chapel Passage. |
-| `11H_17` | Bathroom (Alt.) | Plays in the Laboratory-Library Passage. |
-| `11H_18` | Basement Maze | Plays in the Basement Maze. |
 
 ### `MAPKD - East City Zone`
 | Name | Title | Composers | Origin | Uses/Notes |
@@ -62,9 +30,18 @@ Composed by the Fat Man and Team Fat
 | `MAPKDB` | Look At Me I'm Underhalls Too | Mark "TheMisterCat" McGill-Smith | Freedoom: Phase 1 v0.13.0 | Plays during the **Bad Future** time period. |
 | `MAPKDG` | Main Code | Korp | Freedoom: Phase 1 v0.13.0 | Plays during the **Good Future** time period. |
 
+### `MAPKE - Shadow Moses Island`
+| Name | Title | Composers | Origin | Uses/Notes |
+| --- | --- | --- | --- | --- |
+| `MAPKEM` | Theme of Tara | Iku Mizutani | Metal Gear (MSX) | Note: The MIDI was made by King Meteor. Use: Plays in the **Top Floor.** |
+| `MAPKE1` | Cavern | KCE Japan Sound Team | Metal Gear Solid (PS1) | Note: The MIDI was made by King Meteor. Use: Plays in the **1st Floor Basement.** |
+| `MAPKE2` | Colosseo | KCE Japan Sound Team | Metal Gear Solid (PS1) | Plays in the **2nd Floor Basement.** |
+
 ### `MAPKH - Twin Caverns Zone`
 | Name | Title | Composers/Arrangers | Origin | Uses/Notes |
 | --- | --- | --- | --- | --- |
+| `ARCHIV` | ARCHIVE | MinusMario | Original Track | Plays in the **Gallery.** |
+| `MAPKHC` | CORE | Toby Fox | UNDERTALE | Plays in the **Core** of the Caves. |
 | `MAPKHI` | Cursed Cathedral | RednGreen | Super Mario World Custom Music | Note: The MIDI is by ShinkoNetCavy. Use: Plays in the **Ice side** of the Caves. |
 | `MAPKHF` | Cursed Cathedral Fire Arrangement | MinusMario | Arranged Track | Plays in the **Fire side** of the Caves. |
 | `MAPKHM` | Lava Reef Zone Remix | Stephen Patterson | Sonic & Knuckles | Plays in the **Duality Temple.** |
@@ -72,7 +49,6 @@ Composed by the Fat Man and Team Fat
 ### Showdown Tracks
 | Name | Title | Composers | Origin | Uses/Notes |
 | --- | --- | --- | --- | --- |
-| `11H_TR` | Train Puzzle | The Fat Man and Team Fat | The 11th Hour: The Sequel to The 7th Guest | Plays _exclusively_ in **_Stauf's Mansion._** |
 | `MGS_DL` | Duel | KCE Japan Sound Team | Metal Gear Solid (PS1) | Plays _exclusively_ in **_Shadow Moses Island._** |
 | `MMSHD0` | Target Red | Kazuki Muraoka | Metal Gear (NES) | Note: The MIDI is by Tsu Ryu and Takeuchi Yuka. Use: Plays randomly. |
 | `MMSHD1` | Pressing Pursuit ~ Cornered | Masakazu Sugimori | Phoenix Wright: Ace Attorney | Plays randomly. |
@@ -83,14 +59,17 @@ Composed by the Fat Man and Team Fat
 | `MMSHD6` | Showdown | Barry Blum | Sonic Spinball (Genesis) | Note: The MIDI is by King Meteor. Use: Plays randomly. |
 | `MMSHD7` | Stormer | Samuel "Blastfrog" Oliver | Freedoom: Phase 2 v0.13.0 |  Plays randomly. |
 | `MMSHD8` | Battle Against a True Hero | Toby Fox | UNDERTALE | Plays randomly. |
+| `SAVIOR` | Savior of Humanity | Ivan "continuum.mid" Stanton & Cammy | TNT MIDI Pack | Plays _exclusively_ in **_Twin Caverns Zone._** |
+| `DIE` | Die | Akira Yamaoka | SILENT HILL (PS1) | Note: This is a Digital only track. Use: Plays _exclusively_ in **_Midwich Elementary._** |
 
 ### Suspense Tracks
 | Name | Title | Composers | Origin | Uses/Notes |
 | --- | --- | --- | --- | --- |
-| `11H_SP` | I Can't Find a [hiding] Place Without Seeing Mr. Death | MinusMario | Original Track | Plays _exclusively_ in **_Stauf's Mansion._** |
+| `LAST` | LAST OUTCOME | MinusMario | Original Track | Plays _exclusively_ in **_Twin Caverns Zone._** |
 | `CIVINS` | Civilian's Instinct | MinusMario | Original Track | Plays _exclusively_ in **_Abandoned Shelter._** |
 | `MMSUS0` | A Thrilling Theme ~ Suspense | Toshihiko Horiyama | Apollo Justice: Ace Attorney | Note: The MIDI is by Shadow Hog. Use: Plays Randomly. |
 | `MMSUS1` | HOLD ON | Lamonite | Original Track | Plays Randomly. |
+| `NIMARE` | Midwich Nightmare (First Half) | Akira Yamaoka | SILENT HILL (PS1) | Note: This is a Digital only track. Use: Plays _exclusively_ in **_Midwich Elementary._** |
 
 ### Intermission Tracks
 | Name | Title | Composers | Origin | Uses/Notes |
@@ -102,6 +81,7 @@ Composed by the Fat Man and Team Fat
 | `MMEND3`| 007 Watch Theme | Grant Kirkhope | Goldeneye 007 (Nintendo 64) | Note: The MIDI is by Jay Reichard. Use: Plays in the "Murderous Sheriff" Ending. |
 | `MMEND4` | Shhh, The Shadows Are Near | decino | Alien Vendetta MIDI Pack | Plays in the "Murderous Hero" Ending. |
 | `MMEND5` | Vanilla Dome (Remix) | Jay Reichard | Super Mario World | Plays in the "No Defenders" Ending. |
+| `MMEND6` | the... thing (Eek!) | Steven "surasshu" Velema | Audiomack ig? | Plays in the "Jester" Ending. |
 
 # Digital Soundtrack
 The base add-on of ***LeonardoTheMutant's Murder Mystery*** does not include digital music. If you want to get the digital soundtrack for the game, please visit the [Digital Music repository](https://github.com/LeonardoTheMutant/SRB2-Murder-Mystery-DigitalMusic) and follow the instructions.
